@@ -1,0 +1,271 @@
+{
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "runs": [
+  {
+   "seed": 1,
+   "workers.hybrid.precision": 0.688,
+   "workers.hybrid.recall": 1.0,
+   "workers.hybrid.f1": 0.8152,
+   "workers.hybrid.roc_auc": 0.9828,
+   "workers.if.precision": 0.6221,
+   "workers.if.recall": 0.7465,
+   "workers.if.f1": 0.6786,
+   "workers.if.roc_auc": 0.9823,
+   "workers.rules.precision": 1.0,
+   "workers.rules.recall": 1.0,
+   "workers.rules.f1": 1.0,
+   "workers.rules.roc_auc": 1.0,
+   "works.hybrid.precision": 0.7474,
+   "works.hybrid.recall": 0.9861,
+   "works.hybrid.f1": 0.8503,
+   "works.hybrid.roc_auc": 0.9994,
+   "works.if.precision": 1.0,
+   "works.if.recall": 0.5694,
+   "works.if.f1": 0.7257,
+   "works.if.roc_auc": 0.9994,
+   "works.rules.precision": 0.7391,
+   "works.rules.recall": 0.9444,
+   "works.rules.f1": 0.8293,
+   "works.rules.roc_auc": 0.9673,
+   "rings.precision": 1.0,
+   "rings.recall": 1.0,
+   "amount.coverage": 1.0
+  },
+  {
+   "seed": 2,
+   "workers.hybrid.precision": 0.6622,
+   "workers.hybrid.recall": 1.0,
+   "workers.hybrid.f1": 0.7968,
+   "workers.hybrid.roc_auc": 0.9791,
+   "workers.if.precision": 0.5733,
+   "workers.if.recall": 0.6854,
+   "workers.if.f1": 0.6244,
+   "workers.if.roc_auc": 0.9784,
+   "workers.rules.precision": 1.0,
+   "workers.rules.recall": 0.991,
+   "workers.rules.f1": 0.9955,
+   "workers.rules.roc_auc": 0.9955,
+   "works.hybrid.precision": 0.7283,
+   "works.hybrid.recall": 0.9853,
+   "works.hybrid.f1": 0.8375,
+   "works.hybrid.roc_auc": 0.998,
+   "works.if.precision": 0.9756,
+   "works.if.recall": 0.5882,
+   "works.if.f1": 0.7339,
+   "works.if.roc_auc": 0.998,
+   "works.rules.precision": 0.7222,
+   "works.rules.recall": 0.9559,
+   "works.rules.f1": 0.8228,
+   "works.rules.roc_auc": 0.971,
+   "rings.precision": 1.0,
+   "rings.recall": 1.0,
+   "amount.coverage": 1.0
+  },
+  {
+   "seed": 3,
+   "workers.hybrid.precision": 0.6624,
+   "workers.hybrid.recall": 1.0,
+   "workers.hybrid.f1": 0.7969,
+   "workers.hybrid.roc_auc": 0.98,
+   "workers.if.precision": 0.583,
+   "workers.if.recall": 0.7126,
+   "workers.if.f1": 0.6413,
+   "workers.if.roc_auc": 0.9796,
+   "workers.rules.precision": 1.0,
+   "workers.rules.recall": 0.9879,
+   "workers.rules.f1": 0.9939,
+   "workers.rules.roc_auc": 0.994,
+   "works.hybrid.precision": 0.766,
+   "works.hybrid.recall": 1.0,
+   "works.hybrid.f1": 0.8675,
+   "works.hybrid.roc_auc": 0.995,
+   "works.if.precision": 0.9756,
+   "works.if.recall": 0.5556,
+   "works.if.f1": 0.708,
+   "works.if.roc_auc": 0.9947,
+   "works.rules.precision": 0.7582,
+   "works.rules.recall": 0.9583,
+   "works.rules.f1": 0.8466,
+   "works.rules.roc_auc": 0.9748,
+   "rings.precision": 1.0,
+   "rings.recall": 1.0,
+   "amount.coverage": 1.0
+  },
+  {
+   "seed": 4,
+   "workers.hybrid.precision": 0.6495,
+   "workers.hybrid.recall": 0.9953,
+   "workers.hybrid.f1": 0.786,
+   "workers.hybrid.roc_auc": 0.9785,
+   "workers.if.precision": 0.5674,
+   "workers.if.recall": 0.7047,
+   "workers.if.f1": 0.6286,
+   "workers.if.roc_auc": 0.9779,
+   "workers.rules.precision": 1.0,
+   "workers.rules.recall": 0.9907,
+   "workers.rules.f1": 0.9953,
+   "workers.rules.roc_auc": 0.9953,
+   "works.hybrid.precision": 0.7158,
+   "works.hybrid.recall": 0.9855,
+   "works.hybrid.f1": 0.8293,
+   "works.hybrid.roc_auc": 0.9984,
+   "works.if.precision": 1.0,
+   "works.if.recall": 0.5942,
+   "works.if.f1": 0.7455,
+   "works.if.roc_auc": 0.9984,
+   "works.rules.precision": 0.6966,
+   "works.rules.recall": 0.8986,
+   "works.rules.f1": 0.7848,
+   "works.rules.roc_auc": 0.9448,
+   "rings.precision": 1.0,
+   "rings.recall": 1.0,
+   "amount.coverage": 0.9972
+  },
+  {
+   "seed": 5,
+   "workers.hybrid.precision": 0.6444,
+   "workers.hybrid.recall": 1.0,
+   "workers.hybrid.f1": 0.7837,
+   "workers.hybrid.roc_auc": 0.9788,
+   "workers.if.precision": 0.5709,
+   "workers.if.recall": 0.7342,
+   "workers.if.f1": 0.6423,
+   "workers.if.roc_auc": 0.978,
+   "workers.rules.precision": 1.0,
+   "workers.rules.recall": 0.9671,
+   "workers.rules.f1": 0.9833,
+   "workers.rules.roc_auc": 0.9835,
+   "works.hybrid.precision": 0.8488,
+   "works.hybrid.recall": 0.9865,
+   "works.hybrid.f1": 0.9125,
+   "works.hybrid.roc_auc": 0.9964,
+   "works.if.precision": 1.0,
+   "works.if.recall": 0.5405,
+   "works.if.f1": 0.7018,
+   "works.if.roc_auc": 0.9962,
+   "works.rules.precision": 0.8415,
+   "works.rules.recall": 0.9324,
+   "works.rules.f1": 0.8846,
+   "works.rules.roc_auc": 0.9629,
+   "rings.precision": 1.0,
+   "rings.recall": 1.0,
+   "amount.coverage": 1.0
+  }
+ ],
+ "summary": {
+  "workers.hybrid.precision": {
+   "mean": 0.6613,
+   "std": 0.0151
+  },
+  "workers.hybrid.recall": {
+   "mean": 0.9991,
+   "std": 0.0019
+  },
+  "workers.hybrid.f1": {
+   "mean": 0.7957,
+   "std": 0.0111
+  },
+  "workers.hybrid.roc_auc": {
+   "mean": 0.9798,
+   "std": 0.0016
+  },
+  "workers.if.precision": {
+   "mean": 0.5833,
+   "std": 0.0201
+  },
+  "workers.if.recall": {
+   "mean": 0.7167,
+   "std": 0.0216
+  },
+  "workers.if.f1": {
+   "mean": 0.643,
+   "std": 0.0191
+  },
+  "workers.if.roc_auc": {
+   "mean": 0.9792,
+   "std": 0.0016
+  },
+  "workers.rules.precision": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "workers.rules.recall": {
+   "mean": 0.9873,
+   "std": 0.0109
+  },
+  "workers.rules.f1": {
+   "mean": 0.9936,
+   "std": 0.0055
+  },
+  "workers.rules.roc_auc": {
+   "mean": 0.9937,
+   "std": 0.0055
+  },
+  "works.hybrid.precision": {
+   "mean": 0.7613,
+   "std": 0.047
+  },
+  "works.hybrid.recall": {
+   "mean": 0.9887,
+   "std": 0.0057
+  },
+  "works.hybrid.f1": {
+   "mean": 0.8594,
+   "std": 0.0295
+  },
+  "works.hybrid.roc_auc": {
+   "mean": 0.9974,
+   "std": 0.0016
+  },
+  "works.if.precision": {
+   "mean": 0.9902,
+   "std": 0.012
+  },
+  "works.if.recall": {
+   "mean": 0.5696,
+   "std": 0.02
+  },
+  "works.if.f1": {
+   "mean": 0.723,
+   "std": 0.0162
+  },
+  "works.if.roc_auc": {
+   "mean": 0.9973,
+   "std": 0.0017
+  },
+  "works.rules.precision": {
+   "mean": 0.7515,
+   "std": 0.0493
+  },
+  "works.rules.recall": {
+   "mean": 0.9379,
+   "std": 0.0217
+  },
+  "works.rules.f1": {
+   "mean": 0.8336,
+   "std": 0.0325
+  },
+  "works.rules.roc_auc": {
+   "mean": 0.9642,
+   "std": 0.0105
+  },
+  "rings.precision": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "rings.recall": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "amount.coverage": {
+   "mean": 0.9994,
+   "std": 0.0011
+  }
+ }
+}
