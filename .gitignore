@@ -5,7 +5,8 @@ __pycache__/
 .pytest_cache/
 # data (regenerate with: python -m app.pipeline.run)
 backend/data/*.db
-backend/data/raw/
+backend/data/raw/*
+!backend/data/raw/esri_*.csv
 # Node
 frontend/node_modules/
 frontend/dist/

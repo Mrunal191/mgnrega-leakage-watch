@@ -36,7 +36,7 @@ export default function Home() {
       </div>
 
       {data.meta.dataset === 'synthetic' && (
-        <div className="notice info"><b>Demonstration dataset.</b> All names, places and accounts are fictional and generated with known (planted) leakage patterns so the detection accuracy can be measured — see <Link to="/method">Methodology &amp; Evaluation</Link>. Real MIS data can be loaded from <Link to="/sources">Data Sources</Link>.</div>
+        <div className="notice info"><b>Demonstration dataset.</b> All names, places and accounts are fictional and generated with known (planted) leakage patterns so the detection accuracy can be measured — see <Link to="/method">Methodology &amp; Evaluation</Link>. For <b>real official figures</b> for every district in India (FY 2025-26), open <Link to="/real">Real Data — India</Link>.</div>
       )}
 
       <h2 className="sr-only">{t('Key Statistics')}</h2>
@@ -142,7 +142,7 @@ export default function Home() {
           <Link to="/area"><span className="ico">🗺</span><span>Area drill-down<small>district → GP</small></span></Link>
           <Link to="/reports"><span className="ico">⭳</span><span>Download reports<small>CSV for field teams</small></span></Link>
           <Link to="/method"><span className="ico">⚙</span><span>How scoring works<small>and accuracy</small></span></Link>
-          <Link to="/sources"><span className="ico">🗄</span><span>Data sources<small>MIS import</small></span></Link>
+          <Link to="/real"><span className="ico">🇮🇳</span><span>Real data — India<small>782 districts, FY 2025-26</small></span></Link>
         </div>
       </Panel>
     </>

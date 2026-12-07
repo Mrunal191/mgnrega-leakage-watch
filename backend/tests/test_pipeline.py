@@ -118,3 +118,25 @@ def test_chat_never_empty(client):
 def test_kb_search():
     assert knowledge.search("social audit by gram sabha")[0]["id"] == "social_audit"
     assert sahayak.llm_status()["available"] is False   # disabled in tests
+
+
+# ---------------------------------------------------------------- real-data indicator logic (offline, tiny fixture)
+def test_realdata_build_and_score():
+    import pandas as pd
+    from app.data import realdata
+    n = 30
+    base = {"lgd_dist": list(range(1, n + 1)), "dist": [f"D{i}" for i in range(n)], "state": ["S1"] * 15 + ["S2"] * 15}
+    prog = pd.DataFrame({**base, "reghh_26": 1000, "regper_26": 2000, "jcdelhh_26": [10] * (n - 1) + [700], "edmhh_26": 500,
+                         "eavhh_26": 400, "teavpd_26": 16000, "famc100_26": 5})
+    must = pd.DataFrame({"lgd_dist": base["lgd_dist"], "mrunsisu26": 100, "mrunszer26": 10, "mrunsdel26": 1, "tmrunsfil26": 90, "wagmrcov26": 80})
+    joint = pd.DataFrame({"lgd_dist": base["lgd_dist"], **{c: 0 for c in ("jtacbk7_26", "jtacbk9_26", "jtacpo7_26", "jtacpo9_26")}})
+    period = pd.DataFrame({"lgd_dist": base["lgd_dist"], "thhe150_26": 2, "tahhe150_26": 0, "tdeae150_26": 0, "tadeae150_26": 0, "tathhe_26": 400})
+    deleted = pd.DataFrame({"lgd_district_code": base["lgd_dist"], "workers_regis_tot": 2000, "workers_with_ac_nos_per": 1.0,
+                            "workers_photo_perc": 1.0, "workers_with_ac_nos_no": 1, "workers_photo_no": 1})
+    pattern = pd.DataFrame({"district": base["dist"], "state": base["state"], **{f"{m}_month_household": 50 for m in realdata.MONTHS}})
+    ind = realdata.build({"progress": prog, "muster": must, "joint": joint, "period": period, "deleted": deleted, "pattern": pattern})
+    assert abs(ind.loc[ind.lgd_dist == 30, "jc_deleted_pct"].iloc[0] - 70.0) < 1e-6
+    assert (ind.days_vs_state.round(6) == 1.0).all()          # identical districts -> exactly state norm
+    scored, meta = realdata.score(ind)
+    top = scored.iloc[0]
+    assert top.lgd_dist == 30 and "deleted" in top.reasons    # the planted outlier ranks first, with the right reason

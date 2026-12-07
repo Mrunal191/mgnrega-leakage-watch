@@ -157,6 +157,45 @@ def t_signals():
         [{"type": "page", "id": "/workers", "label": "Workers register"}]
 
 
+# ------------------------------------------------------------------ real (all-India) data tools
+_real_cache = {"t": 0.0, "d": [], "s": []}
+
+
+def _real_names():
+    if not db.table_exists("real_districts"):
+        return [], []
+    if time.time() - _real_cache["t"] > 300:
+        d = [(r["lgd_dist"], r["district"]) for r in db.query("SELECT lgd_dist, district FROM real_districts")]
+        st = [r["state"] for r in db.query("SELECT DISTINCT state FROM real_districts")]
+        _real_cache.update(t=time.time(), d=sorted(d, key=lambda x: -len(x[1])), s=sorted(st, key=len, reverse=True))
+    return _real_cache["d"], _real_cache["s"]
+
+
+def t_real_district(lgd):
+    d = db.query_one("SELECT * FROM real_districts WHERE lgd_dist=?", (lgd,))
+    reasons = json.loads(d["reasons"])
+    txt = (f"REAL official data (FY 2025-26, district aggregate): {d['district']}, {d['state']} - risk percentile {d['risk']:.0f}/100 "
+           f"({'priority for audit' if d['flagged'] else 'not flagged'}). Employed households {d['employed_hh']:,.0f}, person-days {d['persondays']:,.0f}, "
+           f"zero-attendance muster rolls {d['zero_att_mr_pct']:.1f}%, job cards deleted {d['jc_deleted_pct']:.1f}%, filled muster rolls without wage list "
+           f"{d['mr_without_wagelist_pct']:.1f}%.")
+    txt += "".join(f"\n- Reason: {r['text']}" for r in reasons)
+    txt += "\nNote: aggregate indicators can have legitimate explanations (state-funded extra days, deletion drives, data backlog)."
+    return txt, [{"type": "real", "id": lgd, "label": f"{d['district']} (real data)"}]
+
+
+def t_real_top(state=None):
+    if state:
+        rows = db.query("SELECT * FROM real_districts WHERE state=? ORDER BY risk DESC LIMIT 5", (state,))
+        head = f"REAL data - highest-risk districts in {state} (FY 2025-26):"
+    else:
+        rows = db.query("SELECT * FROM real_districts ORDER BY risk DESC LIMIT 5")
+        head = "REAL data - highest-risk districts in India (FY 2025-26, official district aggregates):"
+    lines = [head] + [f"{i + 1}. {r['district']}, {r['state']} (risk {r['risk']:.0f}): {json.loads(r['reasons'])[0]['text'] if r['reasons'] != '[]' else ''}"
+                      for i, r in enumerate(rows)]
+    lines.append("A high score means an unusual pattern worth an audit visit, not proof of fraud.")
+    return "\n".join(lines), [{"type": "real", "id": r["lgd_dist"], "label": r["district"]} for r in rows[:3]]
+
+
 # ------------------------------------------------------------------ router
 def route(msg: str) -> tuple[list[str], list[dict], list[str]]:
     m = msg.lower()
@@ -182,8 +221,18 @@ def route(msg: str) -> tuple[list[str], list[dict], list[str]]:
                 add(t_area(kind, aid), kind)
                 break
 
+    real_kw = any(w in m for w in ["real", "india", "actual", "official", "state", "वास्तविक", "भारत"])
+    if not used and db.table_exists("real_districts"):
+        dists, states = _real_names()
+        hit = next(((lgd, n) for lgd, n in dists if re.search(rf"\b{re.escape(n.lower())}\b", m)), None)
+        st_hit = next((s_ for s_ in states if re.search(rf"\b{re.escape(s_.lower())}\b", m)), None)
+        if hit and (real_kw or not st_hit or hit[1].lower() != st_hit.lower()):
+            add(t_real_district(hit[0]), "real")
+        elif st_hit or real_kw:
+            add(t_real_top(st_hit), "real")
+
     rank_words = ["top", "highest", "riskiest", "worst", "most", "rank", "सबसे", "ज्यादा", "zyada", "sabse", "which"]
-    if any(w in m for w in rank_words):
+    if any(w in m for w in rank_words) and "real" not in used:   # never mix real and demo rankings
         for lvl, words in (("panchayat", ["panchayat", "gp", "gram", "village", "पंचायत", "गांव"]),
                            ("block", ["block", "taluka", "ब्लॉक", "तालुका"]), ("district", ["district", "jila", "zila", "जिला", "जिले"])):
             if any(w in m for w in words):
@@ -259,7 +308,7 @@ def _llm(msg, facts, history, lang):
     return r.json()["message"]["content"].strip()
 
 
-SUGGEST = ["Which panchayats have the highest leakage exposure?", "Show the collusion rings", "Why is worker {w} flagged?",
+SUGGEST = ["Which panchayats have the highest leakage exposure?", "Which real districts in India rank highest?", "Why is worker {w} flagged?",
            "How are risk scores calculated?", "What is the rule on wage payment delays?", "Status of the audit case queue"]
 
 

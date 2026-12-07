@@ -369,6 +369,50 @@ def run_pipeline(seed: int = 42, user: str = Depends(require_user)):
     return {"started": True}
 
 
+# ------------------------------------------------------------------ REAL data (all-India, district level)
+def _real_meta():
+    if not db.table_exists("real_meta"):
+        raise HTTPException(503, "Real data not loaded. Run: python -m app.data.realdata")
+    return json.loads(db.query_one("SELECT value FROM real_meta WHERE key='run'")["value"])
+
+
+@app.get("/api/real/summary")
+def real_summary():
+    m = _real_meta()
+    return {"meta": m, "states": db.query("SELECT * FROM real_states ORDER BY avg_risk DESC"),
+            "top": clean(db.query("SELECT * FROM real_districts ORDER BY risk DESC LIMIT 15"))}
+
+
+@app.get("/api/real/districts")
+def real_districts(state: str | None = None, flagged: bool | None = None, q: str | None = None,
+                   page: int = Query(1, ge=1), size: int = Query(50, ge=1, le=800)):
+    _real_meta()
+    where, params = ["1=1"], []
+    if state:
+        where.append("state=?"); params.append(state)
+    if flagged is not None:
+        where.append("flagged=?"); params.append(int(flagged))
+    if q:
+        where.append("(district LIKE ? OR state LIKE ?)"); params += [f"%{q}%"] * 2
+    w = " AND ".join(where)
+    total = db.query_one(f"SELECT COUNT(*) n FROM real_districts WHERE {w}", params)["n"]
+    rows = db.query(f"SELECT * FROM real_districts WHERE {w} ORDER BY risk DESC LIMIT ? OFFSET ?", params + [size, (page - 1) * size])
+    return {"total": total, "items": clean(rows), "states": [r["state"] for r in db.query("SELECT DISTINCT state FROM real_districts ORDER BY 1")]}
+
+
+@app.get("/api/real/district/{lgd}")
+def real_district(lgd: int):
+    m = _real_meta()
+    d = db.query_one("SELECT * FROM real_districts WHERE lgd_dist=?", (lgd,))
+    if not d:
+        raise HTTPException(404, "District not found")
+    peers = db.read_df("SELECT * FROM real_districts WHERE state=?", (d["state"],))
+    cols = list(m["indicators"])
+    return {"district": clean([d])[0], "meta": m,
+            "state_median": {c: (None if peers[c].isna().all() else float(peers[c].median())) for c in cols + ["avg_days_per_hh", "over100_nondrought_pct"]},
+            "rank_in_state": int((peers.risk > d["risk"]).sum() + 1), "state_districts": int(len(peers))}
+
+
 @app.get("/api/sources")
 def sources():
     from .data import scraper

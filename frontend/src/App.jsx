@@ -16,6 +16,7 @@ import Reports from './pages/Reports.jsx'
 import Method from './pages/Method.jsx'
 import Sources from './pages/Sources.jsx'
 import Login from './pages/Login.jsx'
+import RealData from './pages/RealData.jsx'
 
 const AuthCtx = createContext(null)
 export const useAuth = () => useContext(AuthCtx)
@@ -100,7 +101,7 @@ function Ticker() {
 
 const NAV = [
   ['/', 'Home'], ['/area', 'Area Drill-down'], ['/workers', 'Workers Register'], ['/works', 'Works & Measurement'],
-  ['/rings', 'Collusion Rings'], ['/cases', 'Audit Cases'], ['/reports', 'Reports'], ['/method', 'Methodology'], ['/sources', 'Data Sources'],
+  ['/rings', 'Collusion Rings'], ['/real', 'Real Data — India'], ['/cases', 'Audit Cases'], ['/reports', 'Reports'], ['/method', 'Methodology'], ['/sources', 'Data Sources'],
 ]
 
 export default function App() {
@@ -190,6 +191,8 @@ export default function App() {
           <Route path="/method" element={<Method />} />
           <Route path="/sources" element={<Sources />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/real" element={<RealData />} />
+          <Route path="/real/:lgd" element={<RealData />} />
           <Route path="*" element={<div className="notice">Page not found. <Link to="/">Go to Home</Link></div>} />
         </Routes>
       </main>
@@ -201,7 +204,7 @@ export default function App() {
           </div>
           <div><h4>{t('Quick Links')}</h4><Link to="/area">Area drill-down</Link><Link to="/workers?flagged=true">Flagged workers</Link><Link to="/rings">Collusion rings</Link><Link to="/cases">Audit case queue</Link></div>
           <div><h4>Reference</h4><a href="https://nrega.dord.gov.in/" target="_blank" rel="noreferrer">MGNREGA (official) ↗</a><a href="https://rural.gov.in/" target="_blank" rel="noreferrer">Ministry of Rural Development ↗</a><a href="https://cag.gov.in/" target="_blank" rel="noreferrer">CAG of India ↗</a><Link to="/method">Methodology</Link></div>
-          <div><h4>{t('Disclaimer')}</h4><p style={{ margin: 0 }}>Not an official Government website. The demonstration dataset is synthetic: all places, people and accounts are fictional. Risk flags are leads for verification, not findings of fraud.</p></div>
+          <div><h4>{t('Disclaimer')}</h4><p style={{ margin: 0 }}>Not an official Government website. Record-level pages use a synthetic demonstration dataset (fictional people and places); the Real Data section uses official district aggregates. Risk flags are leads for verification, not findings of fraud.</p></div>
         </div>
         <div className="bottom wrap">
           <span>© {new Date().getFullYear()} MGNREGA Leakage Watch — Final Year Project</span>

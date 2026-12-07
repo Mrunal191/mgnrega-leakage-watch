@@ -10,6 +10,7 @@ const HI = {
   'Reports': 'रिपोर्ट',
   'Methodology': 'कार्यप्रणाली',
   'Data Sources': 'डेटा स्रोत',
+  'Real Data — India': 'वास्तविक डेटा — भारत',
   'MGNREGA Leakage Watch': 'मनरेगा रिसाव निगरानी',
   'Audit Analytics Portal for Programme Officers': 'कार्यक्रम अधिकारियों हेतु ऑडिट विश्लेषण पोर्टल',
   'Skip to main content': 'मुख्य सामग्री पर जाएं',

@@ -73,13 +73,21 @@ See the *Methodology* page and `evaluation/robustness.md`. Headline (seed 42): w
 precision 66%, ROC-AUC 0.98; work-level precision 83%, recall 97%; 8/8 planted rings found with the correct
 lead mate. **These numbers measure recovery of patterns we planted — they are not real-world accuracy.**
 
-## Real data
+## Real data — all India, FY 2025-26 ✅
 
-`nrega.nic.in` now redirects to `nrega.dord.gov.in`. Most MIS report pages need browser form post-backs
-or JavaScript, so automated scraping is unreliable (`python -m app.data.scraper` logs what it gets).
-Reliable route: export a panchayat-wise MIS report to Excel from the website, save it in
-`backend/data/raw/`, then `python -m app.data.mis_import backend/data/raw/<file>.xlsx`. Results appear on
-*Data Sources*.
+`python -m app.data.realdata` downloads **official MGNREGA district aggregates for all 782 districts** (MoRD MIS figures
+published as open ArcGIS services on [ESRI India Living Atlas](https://livingatlas.esri.in/server1/rest/services/MGNREGA)),
+caches them in `backend/data/raw/esri_*.csv` (committed, so the demo works offline) and ranks the 690 active districts on
+8 leakage-process indicators — zero-attendance and deleted muster rolls, muster rolls missing from wage lists, job-card
+deletions, large joint accounts, households above 100 days vs the state norm, days per household vs the state norm,
+and month spikes — with the same Isolation Forest + explanation method. See the *Real Data — India* page.
+
+Design decisions: person-day indicators are compared **within the state** (state-funded extra days are legitimate);
+the published “% workers without account / photo” fields are **not used** because their denominator could not be verified.
+These are aggregates: a high rank means “audit this district's records”, not “fraud found”.
+
+The MIS report pages themselves (nrega.dord.gov.in) sit behind a captcha, which this project does not bypass.
+`app/data/mis_import.py` still accepts a manually exported panchayat-wise MIS Excel/CSV file.
 
 ## Tests
 

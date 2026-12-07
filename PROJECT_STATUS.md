@@ -14,8 +14,9 @@ _Last updated: 2026-12-07_
 | FastAPI backend (24 endpoints), demo officer login, CSV exports | ✅ | `app/main.py` |
 | Sahayak assistant: data-grounded answers + streamed local LLM (Ollama qwen2.5:3b), Hindi/English | ✅ | `app/chat/` |
 | React portal, government-portal design, 13 pages, Hindi toggle, A-/A/A+, high contrast | ✅ | screenshots checked desktop + 560px |
-| Real data: scraper (logs + caches) and MIS Excel/CSV importer | ✅ code, ⚠ not yet run on a real export | `app/data/scraper.py`, `mis_import.py` |
-| Tests | ✅ 15/15 pass | `pytest -q` |
+| **Real data, all India FY 2025-26** (782 districts, 6 official layers via ESRI Living Atlas), 8 indicators, IF ranking + explanations, Real Data page, Sahayak tools | ✅ 690 active districts scored, 35 priority | `app/data/realdata.py` |
+| MIS Excel/CSV importer (manual export; MIS pages have a captcha) | ✅ code | `app/data/mis_import.py` |
+| Tests | ✅ 16/16 pass | `pytest -q` |
 | Robustness (5 seeds) | ✅ | `evaluation/robustness.md` |
 
 ## Key results (synthetic, planted leakage — NOT real-world accuracy)
@@ -26,8 +27,11 @@ workers that trigger no hard rule.
 
 ## Known limitations / honest notes
 
-- nrega.nic.in → nrega.dord.gov.in; MIS pages need ASP.NET post-backs/JS. Scraper tested 2026-12-07: pages download
-  but contain no data tables. Use manual Excel export + `mis_import`.
+- nrega.nic.in → nrega.dord.gov.in; MIS report pages are behind a captcha (not bypassed). Real data comes from the
+  official figures republished on ESRI India Living Atlas (district level only, no individual records).
+- Real-data caveats: top-ranked Nuapada (Odisha) likely reflects state-funded extra days for migration-prone districts;
+  high job-card deletion (Jammu, Tarn Taran) may be clean-up drives. '% no account/photo' fields dropped (unclear base).
+  Month-spike indicator is noisy while the FY is incomplete.
 - Local LLM on this laptop (CPU): first word after ~5–20 s. Hindi output from the 3B model is understandable
   but imperfect (mixes English). The data answer is always shown first.
 - Login captcha is cosmetic (government-portal look), not real security. Demo password must be changed.
@@ -36,6 +40,6 @@ workers that trigger no hard rule.
 
 ## Next steps (suggested)
 
-1. Download one real panchayat-wise MIS report (Excel) and run `mis_import` → screenshot for report.
-2. Decide whether to commit to Git / push to GitHub (not done — needs your approval).
+1. (Optional) Ask your guide whether to verify 2–3 top-ranked real districts against social-audit reports.
+2. Push to GitHub (committed locally as 4334e2d; push needs your approval).
 3. Write the project report chapters from README + Methodology page.

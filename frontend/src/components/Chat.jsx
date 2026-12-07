@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { api, useApi } from '../api.js'
 import { useLang } from '../i18n.jsx'
 
-const SRC_LINK = { worker: id => `/workers/${id}`, work: id => `/works/${id}`, ring: id => `/rings/${id}`, district: id => `/area/district/${id}`, block: id => `/area/block/${id}`, panchayat: id => `/area/gp/${id}`, page: id => id }
+const SRC_LINK = { worker: id => `/workers/${id}`, work: id => `/works/${id}`, ring: id => `/rings/${id}`, district: id => `/area/district/${id}`, block: id => `/area/block/${id}`, panchayat: id => `/area/gp/${id}`, real: id => `/real/${id}`, page: id => id }
 
 const WELCOME = {
   en: 'Namaste! I am Sahayak, your audit assistant. Ask me about risky panchayats, a worker or work ID, collusion rings, the case queue, or MGNREGA rules. I answer from the analysis data and show my sources.',
