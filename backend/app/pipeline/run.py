@@ -51,7 +51,7 @@ def _metrics(y, score, flag) -> dict:
             "n_flagged": int(flag.sum()), "n_positive": int(y.sum()), "n": int(len(y))}
 
 
-def run(seed: int = 42, tables: dict | None = None, db_path=None, verbose: bool = True) -> dict:
+def run(seed: int = 42, tables: dict | None = None, db_path=None, verbose: bool = True, dataset: str | None = None) -> dict:
     t0 = time.time()
     log = (lambda *a: print(*a, flush=True)) if verbose else (lambda *a: None)
     t = tables or generate(seed=seed)
@@ -126,16 +126,16 @@ def run(seed: int = 42, tables: dict | None = None, db_path=None, verbose: bool 
     gp_stats = agg(["district_id", "district", "block_id", "block", "gp_id", "panchayat"])
     blk_stats = agg(["district_id", "district", "block_id", "block"])
     dist_stats = agg(["district_id", "district"])
+    rings = rings.merge(geo[["gp_id", "block", "district"]], on="gp_id", how="left")   # keeps columns even if empty
     if len(rings):
-        rings = rings.merge(geo[["gp_id", "block", "district"]], on="gp_id", how="left")
-        rc = rings.groupby("gp_id").size()
+        rc =rings.groupby("gp_id").size()
         gp_stats["rings"] = gp_stats.gp_id.map(rc).fillna(0).astype(int)
         blk_stats["rings"] = blk_stats.block.map(rings.groupby("block").size()).fillna(0).astype(int)
         dist_stats["rings"] = dist_stats.district.map(rings.groupby("district").size()).fillna(0).astype(int)
 
     # ---- evaluation against planted ground truth (synthetic data only)
     evaluation = {}
-    if "gt_fraud" in worker_out:
+    if "gt_fraud" in worker_out and worker_out.gt_fraud.notna().all():   # real imports have no labels -> skip
         yw = worker_out.gt_fraud != "none"
         evaluation["workers"] = {
             "hybrid (model OR rules)": _metrics(yw, worker_out.risk, worker_out.flagged),
@@ -170,7 +170,7 @@ def run(seed: int = 42, tables: dict | None = None, db_path=None, verbose: bool 
         log(f"      eval rings: {evaluation['rings']}")
 
     # ---- persist
-    meta = {"run_at": dt.datetime.now().isoformat(timespec="seconds"), "dataset": "synthetic" if tables is None else "imported",
+    meta = {"run_at": dt.datetime.now().isoformat(timespec="seconds"), "dataset": dataset or ("synthetic" if tables is None else "imported"),
             "seed": seed, "wage_rate": WAGE_RATE, "flag_percentile": FLAG_PERCENTILE, "seconds": round(time.time() - t0, 1),
             "financial_year": "2025-26",
             "worker_features": {k: {"label": v[0], "pattern": v[1]} for k, v in features.WORKER_FEATURES.items() if k in anomaly.WORKER_MODEL_COLS},

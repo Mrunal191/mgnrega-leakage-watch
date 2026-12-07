@@ -84,7 +84,10 @@ def detect_rings(t: dict[str, pd.DataFrame], ws: pd.DataFrame, seed: int = 7) ->
                           "shared": n in shared_accts})
         for u, v, d in sub.edges(data=True):
             edges.append({"ring_id": ring_id, "source": u, "target": v, "kind": d["kind"], "weight": round(d["weight"], 3)})
-    rdf = pd.DataFrame(rings)
+    ring_cols = ["ring_id", "score", "n_workers", "n_shared_accounts", "n_mates", "lead_mate", "lead_mate_name",
+                 "mate_concentration", "avg_worker_risk", "gp_id", "panchayat", "amount_under_review", "density"]
+    rdf = pd.DataFrame(rings, columns=ring_cols)          # keep a schema even when no ring is found
     if len(rdf):
         rdf = rdf.sort_values("score", ascending=False).reset_index(drop=True)
-    return rdf, pd.DataFrame(nodes), pd.DataFrame(edges)
+    return (rdf, pd.DataFrame(nodes, columns=["ring_id", "node", "kind", "label", "x", "y", "risk", "flagged", "shared"]),
+            pd.DataFrame(edges, columns=["ring_id", "source", "target", "kind", "weight"]))

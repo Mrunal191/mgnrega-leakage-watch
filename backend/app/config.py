@@ -5,7 +5,11 @@ from pathlib import Path
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = Path(os.getenv("MW_DATA_DIR", BACKEND_DIR / "data"))
 DB_PATH = Path(os.getenv("MW_DB_PATH", DATA_DIR / "mgnrega_watch.db"))
-RAW_DIR = DATA_DIR / "raw"          # cached HTML / CSV from nrega.nic.in
+RAW_DIR = DATA_DIR / "raw"          # scraper cache (HTML) - not committed
+REPO_DIR = BACKEND_DIR.parent
+DATASET_DIR = REPO_DIR / "dataset"
+REAL_RAW_DIR = DATASET_DIR / "real" / "raw"           # official district aggregates (committed)
+PRIVATE_DIR = DATASET_DIR / "private"                 # real worker-level files - NEVER committed
 
 # Illustrative unskilled wage rate (Rs/day) used by the synthetic generator.
 # Real notified wage rates differ by state and year - check the MoRD notification.

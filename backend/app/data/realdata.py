@@ -2,7 +2,7 @@
 
 Source: Ministry of Rural Development MGNREGA MIS figures, published as open map services on
 ESRI India "Living Atlas" (https://livingatlas.esri.in/server1/rest/services/MGNREGA). These are
-public ArcGIS REST endpoints (no login, no captcha). Data is cached to backend/data/raw/esri_*.csv.
+public ArcGIS REST endpoints (no login, no captcha). Data is cached to dataset/real/raw/esri_*.csv.
 
 The figures are district AGGREGATES, so this module does not identify individuals. It ranks
 districts by *process-risk indicators* that CAG / social audits associate with leakage, using the
@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 from .. import db
-from ..config import RAW_DIR
+from ..config import REAL_RAW_DIR as RAW_DIR
 from ..pipeline import anomaly
 
 BASE = "https://livingatlas.esri.in/server1/rest/services/MGNREGA"

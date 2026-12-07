@@ -89,6 +89,27 @@ These are aggregates: a high rank means “audit this district's records”, not
 The MIS report pages themselves (nrega.dord.gov.in) sit behind a captcha, which this project does not bypass.
 `app/data/mis_import.py` still accepts a manually exported panchayat-wise MIS Excel/CSV file.
 
+## Datasets
+
+All data is in [`dataset/`](dataset/README.md) with a full data dictionary: official all-India district files
+(`dataset/real/raw`), the processed district scores (`dataset/real/processed`), and the synthetic record chain with
+ground-truth labels (`dataset/synthetic`). Regenerate with `python -m app.export_dataset`.
+
+## Real worker-level data (your own download)
+
+Download muster rolls / job-card register for 1–2 Gram Panchayats from the MIS (you solve the captcha), save them in
+`dataset/private/<folder>/` (git-ignored — contains names and accounts), then:
+
+```bash
+cd backend
+.venv\Scripts\python -m app.data.worker_import ..\dataset\private\<folder> --gp "<GP name>" --wage <notified wage>
+start_real_worker.bat     :: from the project root
+```
+
+The same record-level pipeline runs on the real records (separate database). Real records have no fraud labels, so the
+portal shows rankings and reasons only — no accuracy. Measurement-book data is not in muster rolls, so work-productivity
+checks are neutral.
+
 ## Tests
 
 ```bash

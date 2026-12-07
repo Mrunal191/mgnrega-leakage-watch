@@ -31,10 +31,13 @@ export default function Home() {
             <h1>Leakage risk dashboard — FY {data.meta.financial_year}</h1>
             <p>Unsupervised risk scoring of {num(T.workers)} workers, {num(T.works)} works and {num(T.payments)} wage transactions across {T.districts} districts, {T.blocks} blocks and {T.panchayats} gram panchayats. Every flag carries its reasons.</p>
           </div>
-          <div className="stamp">{data.meta.dataset === 'synthetic' ? 'Demonstration data' : 'Imported data'}<b>{data.meta.run_at.slice(0, 10)}</b>last analysis</div>
+          <div className="stamp">{data.meta.dataset === 'synthetic' ? 'Demonstration data' : 'Real imported data'}<b>{data.meta.run_at.slice(0, 10)}</b>last analysis</div>
         </div>
       </div>
 
+      {data.meta.dataset !== 'synthetic' && (
+        <div className="notice"><b>Real imported records.</b> These are real worker-level records imported from MGNREGA MIS files. Real data carries no fraud labels, so scores are rankings for verification only and no accuracy is shown. Work-measurement checks are neutral because muster rolls do not contain measurement-book quantities. Do not share this screen publicly — it contains personal data.</div>
+      )}
       {data.meta.dataset === 'synthetic' && (
         <div className="notice info"><b>Demonstration dataset.</b> All names, places and accounts are fictional and generated with known (planted) leakage patterns so the detection accuracy can be measured — see <Link to="/method">Methodology &amp; Evaluation</Link>. For <b>real official figures</b> for every district in India (FY 2025-26), open <Link to="/real">Real Data — India</Link>.</div>
       )}

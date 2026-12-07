@@ -16,7 +16,9 @@ _Last updated: 2026-12-07_
 | React portal, government-portal design, 13 pages, Hindi toggle, A-/A/A+, high contrast | ✅ | screenshots checked desktop + 560px |
 | **Real data, all India FY 2025-26** (782 districts, 6 official layers via ESRI Living Atlas), 8 indicators, IF ranking + explanations, Real Data page, Sahayak tools | ✅ 690 active districts scored, 35 priority | `app/data/realdata.py` |
 | MIS Excel/CSV importer (manual export; MIS pages have a captcha) | ✅ code | `app/data/mis_import.py` |
-| Tests | ✅ 16/16 pass | `pytest -q` |
+| `dataset/` folder: real raw + processed, synthetic with labels, data dictionary | ✅ | `dataset/README.md`, `app/export_dataset.py` |
+| Real worker-level importer (CSV or saved MIS muster-roll pages), separate DB, privacy folder | ✅ tested on MIS-style sample + HTML page; ⏳ waiting for your real files | `app/data/worker_import.py` |
+| Tests | ✅ 18/18 pass | `pytest -q` |
 | Robustness (5 seeds) | ✅ | `evaluation/robustness.md` |
 
 ## Key results (synthetic, planted leakage — NOT real-world accuracy)
@@ -40,6 +42,6 @@ workers that trigger no hard rule.
 
 ## Next steps (suggested)
 
-1. (Optional) Ask your guide whether to verify 2–3 top-ranked real districts against social-audit reports.
-2. Push to GitHub (committed locally as 4334e2d; push needs your approval).
+1. Download muster rolls of 1–2 GPs into `dataset/private/<folder>/` → run `worker_import` (parser to be verified on real files).
+2. (Optional) Ask your guide whether to verify 2–3 top-ranked real districts against social-audit reports.
 3. Write the project report chapters from README + Methodology page.
