@@ -36,10 +36,23 @@ py -3.12 -m venv .venv && .venv\Scripts\pip install -r requirements.txt
 cd ../frontend && npm install && npx vite          # http://localhost:5173
 ```
 
-Officer login (to act on audit cases): `officer` / `audit@123` — change with `MW_ADMIN_PASSWORD`.
+Officer login on your laptop (to act on audit cases): `officer` / `audit@123` — change with `MW_ADMIN_PASSWORD` (the online deployment uses its own secret password).
 
 **Sahayak AI** uses a local [Ollama](https://ollama.com) model (`qwen2.5:3b-instruct` by default). With Ollama
 running, answers are streamed; without it, Sahayak still answers from the data (no internet needed).
+
+## Deploy online (Render, free)
+
+The repo has a `Dockerfile` and `render.yaml`. One container serves the website **and** the API on one link.
+The demo database and the real district data are built during the image build, so no internet is needed at start.
+
+1. Sign in at [render.com](https://render.com) with GitHub.
+2. **New → Blueprint** → pick this repo → Render reads `render.yaml`.
+3. Enter a value for the secret `MW_ADMIN_PASSWORD` (the officer login password) → **Apply**.
+4. After the build (~5-10 min) open `https://<service-name>.onrender.com`.
+
+Notes: the free server sleeps after ~15 min idle (first visit then takes ~30-60 s). Case remarks saved online
+are reset when the server restarts or redeploys. Sahayak runs in data mode online (the local Ollama model is laptop-only).
 
 ## Portal pages
 

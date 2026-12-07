@@ -82,7 +82,7 @@ def me(user: str = Depends(require_user)):
 @app.get("/api/health")
 def health():
     return {"ok": True, "has_data": db.table_exists("meta"), "pipeline_running": _pipeline_state["running"],
-            "llm": sahayak.llm_status()}
+            "llm": sahayak.llm_status(), "demo_login": ADMIN_PASSWORD == "audit@123"}
 
 
 @app.get("/api/meta")
@@ -440,3 +440,26 @@ def chat_stream(body: ChatIn):
         raise HTTPException(503, "Local AI model is not running (start Ollama)")
     return StreamingResponse(sahayak.stream(body.message.strip()[:1000], body.history[-4:], body.lang),
                              media_type="text/plain; charset=utf-8")
+
+
+# ------------------------------------------------------------------ built website (single-link deployment)
+# When frontend/dist exists (production build), serve it from the same server so the whole portal is one URL.
+from pathlib import Path as _Path  # noqa: E402
+
+from fastapi.responses import FileResponse  # noqa: E402
+from fastapi.staticfiles import StaticFiles  # noqa: E402
+
+from .config import REPO_DIR  # noqa: E402
+
+_DIST = _Path(__import__("os").getenv("MW_FRONTEND_DIST", REPO_DIR / "frontend" / "dist"))
+if (_DIST / "index.html").exists():
+    app.mount("/assets", StaticFiles(directory=_DIST / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def spa(path: str):
+        if path.startswith("api/"):
+            raise HTTPException(404, "Not found")
+        f = (_DIST / path).resolve()
+        if path and f.is_file() and _DIST.resolve() in f.parents:
+            return FileResponse(f)
+        return FileResponse(_DIST / "index.html")       # client-side routes (React Router)

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { api } from '../api.js'
+import { api, useApi } from '../api.js'
 import { useAuth } from '../App.jsx'
 import { useLang } from '../i18n.jsx'
 import { Crumbs, PageHead, Panel } from '../ui.jsx'
@@ -17,6 +17,7 @@ export default function Login() {
   const [seed, setSeed] = useState(0)
   const code = useMemo(newCode, [seed])
   const [err, setErr] = useState(null)
+  const health = useApi('/health')
   const submit = async e => {
     e.preventDefault(); setErr(null)
     if (cap.trim().toUpperCase() !== code) { setErr('Security code does not match.'); setSeed(s => s + 1); setCap(''); return }
@@ -37,7 +38,7 @@ export default function Login() {
               <label className="field">Enter security code<input value={cap} onChange={e => setCap(e.target.value)} required /></label>
               {err && <div className="notice bad" style={{ margin: 0 }}>{err}</div>}
               <button className="btn">Login</button>
-              <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0 }}>Demo credentials: <span className="mono">officer</span> / <span className="mono">audit@123</span> (change via <span className="mono">MW_ADMIN_PASSWORD</span>).</p>
+              {health.data?.demo_login && <p style={{ fontSize: 12, color: 'var(--muted)', margin: 0 }}>Demo credentials: <span className="mono">officer</span> / <span className="mono">audit@123</span> (change via <span className="mono">MW_ADMIN_PASSWORD</span>).</p>}
             </form>
           </Panel>
         </div>

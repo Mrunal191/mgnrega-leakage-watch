@@ -1,0 +1,13 @@
+# Render Blueprint - deploys the whole portal (website + API) as one free web service.
+services:
+  - type: web
+    name: mgnrega-leakage-watch
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: MW_ADMIN_PASSWORD
+        sync: false          # Render asks you to type this secret during setup
+      - key: MW_LLM_ENABLED
+        value: "0"           # no Ollama on the free server; Sahayak answers from the data
